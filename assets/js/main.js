@@ -62,3 +62,44 @@ if ('IntersectionObserver' in window) {
   }, {threshold: 0.25});
   videos.forEach(video => observer.observe(video));
 }
+
+const viewer = document.createElement('dialog');
+viewer.className = 'figure-viewer';
+viewer.setAttribute('aria-labelledby', 'figure-name');
+viewer.innerHTML = '<header><strong id="figure-name"></strong><button type="button">Close</button></header><a aria-label="Toggle actual size" href="#"><img alt=""></a>';
+document.body.append(viewer);
+const enlarged = viewer.querySelector('img');
+const viewport = viewer.querySelector('a');
+viewer.querySelector('button').onclick = () => viewer.close();
+viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+viewport.onclick = event => {
+  event.preventDefault();
+  const rect = enlarged.getBoundingClientRect();
+  const x = event.detail ? (event.clientX - rect.left) / rect.width : .5;
+  const y = event.detail ? (event.clientY - rect.top) / rect.height : .5;
+  if (viewport.classList.toggle('zoomed')) {
+    viewport.scrollLeft = x * enlarged.width - viewport.clientWidth / 2;
+    viewport.scrollTop = y * enlarged.height - viewport.clientHeight / 2;
+  }
+};
+document.querySelectorAll('.paper-details figure img').forEach(img => {
+  let link = img.closest('a');
+  if (!link) {
+    link = document.createElement('a');
+    link.href = img.src;
+    img.replaceWith(link);
+    link.append(img);
+  }
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+    event.preventDefault();
+    viewport.classList.remove('zoomed');
+    enlarged.src = img.src;
+    enlarged.alt = img.alt;
+    viewer.querySelector('strong').textContent = img.closest('#boundarydelta')
+      ? 'Full sampler · BoundaryDelta (ours) · TeaCache'
+      : img.closest('#layoutfusion') ? 'Unguided · Guided placement (ours)' : img.alt;
+    viewer.showModal();
+  };
+});

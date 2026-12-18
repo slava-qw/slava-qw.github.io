@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .comparison-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9cb3c6 #f2f5f7}
 .comparison-grid{display:grid;gap:4px}.four-columns{grid-template-columns:repeat(4,minmax(0,1fr));min-width:520px}.comparison-grid img{aspect-ratio:1}
 .comparison-label{font-size:.77rem;line-height:1.3;font-weight:600;text-align:center;padding:0 .1rem .35rem}.comparison-label span{display:block;font-size:.7rem;color:var(--muted);font-weight:400;margin-top:.15rem}.comparison-label.ours,.comparison-label.ours span{color:var(--accent);font-weight:600}
-.three-column-labels{display:grid;grid-template-columns:repeat(3,1fr);min-width:520px}.medium-figure .comparison-scroll>.comparison-image{min-width:520px}.two-column-labels{display:grid;grid-template-columns:repeat(2,1fr)}
+.three-column-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.two-column-labels{display:grid;grid-template-columns:repeat(2,1fr)}
 figcaption{font-size:.77rem;line-height:1.5;color:var(--muted);margin-top:.5rem}.video-figure video{width:100%;height:auto}.additional-figure{font-size:.82rem;margin:.6rem 0}.additional-figure summary{cursor:pointer;color:var(--accent)}.narrow-figure{max-width:480px;margin:.8rem auto}
 .scroll-hint{display:none;font-size:.74rem!important;color:var(--muted);margin:.25rem 0!important}
 .two-col-wide{display:flex;gap:2.5rem;margin-top:1rem}.tc-left,.tc-right{flex:1;min-width:0}.subsection-title{font:600 1.15rem/1.3 'Crimson Pro',Georgia,serif;margin-bottom:.75rem;color:#222}
@@ -71,3 +71,20 @@ figcaption{font-size:.77rem;line-height:1.5;color:var(--muted);margin-top:.5rem}
  .paper-card{display:grid;grid-template-columns:82px minmax(0,1fr);gap:.3rem .65rem}.paper-cover,.paper-thumb{grid-column:1;grid-row:1}.paper-info{display:contents}.paper-title{grid-column:2;align-self:center}.paper-info>*:not(.paper-title){grid-column:1/-1}.paper-info>.plinks{margin:.1rem 0}.paper-details{margin-top:.2rem}.bundle-heading{gap:.6rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.paper-cover{transition:none}}
+
+/* Expand comparisons without losing the open project or the reader's place. */
+.paper-details figure img {cursor:zoom-in}
+.paper-details figure a:has(img) {display:block}
+#boundarydelta .comparison-scroll {container-type:inline-size}
+@container (max-width:460px) {
+ .three-column-labels .comparison-label {font-size:clamp(.61rem,3cqw,.75rem);overflow-wrap:anywhere}
+ .three-column-labels .comparison-label span {font-size:.65rem}
+}
+.figure-viewer {margin:auto;border:0;padding:0;border-radius:4px;max-width:96vw;max-height:96dvh;color:inherit}
+.figure-viewer::backdrop {background:rgb(10 19 28 / 78%)}
+.figure-viewer header {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem .75rem;font-size:.85rem}
+.figure-viewer button {font:inherit;cursor:pointer;padding:.35rem .6rem;background:white;border:1px solid #bbb;border-radius:3px}
+.figure-viewer img {display:block;width:auto;height:auto;max-width:95vw;max-height:80dvh;cursor:zoom-in}
+.figure-viewer a {display:block;overflow:auto;max-height:80dvh;max-width:95vw}
+.figure-viewer .zoomed img {max-width:none;max-height:none;cursor:zoom-out}
+body:has(.figure-viewer[open]) {overflow:hidden}

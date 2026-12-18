@@ -1,7 +1,7 @@
 # Viacheslav Iablochnikov — academic website
 
 Static website for `slava-qw.github.io`, with no framework or build step.
-Updated November 2026.
+Updated December 2026.
 
 ## Preview locally
 
@@ -29,7 +29,7 @@ static content; a local server gives the most accurate video and PDF preview.
 
 ## Updating research
 
-Each current project has a stable HTML anchor: `r3-cache`, `splinecache`,
+Each current project has a stable HTML anchor: `r3-cache`, `boundarydelta`,
 `kinemask`, `beyond-hands`, `layoutfusion`, or `physalign`.
 Edit its status, title, author list, contribution and evidence together.
 Keep accepted, submitted, under-review and ongoing statuses distinct.
@@ -43,7 +43,7 @@ different experimental configuration. Preserve complete frames and their
 aspect ratios. On narrow screens, comparisons scroll horizontally.
 
 The CV and portfolio downloads were rebuilt from the supplied LaTeX sources on
-17 November 2026. They use the updated HOIDirector title and author list and
+17 December 2026. They use the updated HOIDirector title and author list and
 present HOIDirector and R³-Cache as "arXiv preprint coming soon", matching the
 website. ICLR review wording is preserved. The stable `beyond-hands` anchor now
 identifies HOIDirector so existing links continue to work.
@@ -68,5 +68,5 @@ bundled into the site.
 Small cover images accompany each research card. Click “Details & results” or
 the cover to open its abstract, contribution, and full comparison figures.
 The native disclosure works with keyboard navigation and without JavaScript.
-The red biography notice advertises a search for summer 2027 research internships.
+The red biography notice advertises a search for fall 2027 PhD positions and 2027 research internships.
 Blog collections are explicit placeholders, with no invented posts or dates.
